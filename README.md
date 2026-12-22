@@ -1,63 +1,95 @@
-# 🚀 PathPilot — Your Career Journey, Organized.
 
-<p align="center">
+<div align="center">
 
-**A Smart Internship Tracking & Career Management Platform**
+# PathPilot
 
-*Track applications. Organize opportunities. Stay ahead of deadlines.*
+### Your Career Journey, Organized.
 
-</p>
+**Cloud Computing · Serverless Architecture · Full-Stack Development**
+
+A cloud-enabled internship tracking and career management platform designed to simplify application tracking, document organization and career planning.
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+
+</div>
 
 ---
 
-## 🌟 Overview
+## Overview
 
-**PathPilot** is a cloud-enabled internship management platform designed to simplify the way students discover, organize, and track internship opportunities.
+Managing multiple internship applications often involves scattered documents, repetitive data entry, missed deadlines and difficulty tracking application progress.
 
-Managing multiple internship applications often involves scattered documents, forgotten deadlines, repetitive data entry, and difficulty tracking application progress.
+PathPilot addresses these challenges through a centralized platform that enables students to organize internship opportunities, monitor application statuses and manage relevant documents.
 
-PathPilot brings these activities together in one centralized platform, helping students manage their career journey more efficiently.
+The application combines an intuitive web interface with AWS serverless services to simplify internship management while exploring cloud computing, managed storage and workflow automation.
 
-With document-based information extraction and AWS cloud integration, PathPilot aims to reduce manual effort and provide a structured approach to internship management.
+## Key Features
 
-## ✨ Key Features
+| Feature | Description |
+|---|---|
+| Centralized Dashboard | Overview of internship applications, statuses and important dates |
+| Application Management | Add, organize and track internship applications |
+| Job Description Input | Upload PDF, DOCX and TXT documents or enter job descriptions manually |
+| Information Extraction | Extract supported information from text content |
+| Cloud Document Storage | Store uploaded documents using Amazon S3 and pre-signed URLs |
+| Authentication | Amazon Cognito integration for user identity |
+| Access Management | AWS IAM roles and service-level permissions |
+| Cloud Monitoring | Backend execution logs and monitoring through CloudWatch |
 
-### 📊 1. Centralized Dashboard
-- Get an overview of internship applications.
-- Monitor application progress and statuses.
-- Keep track of important dates and deadlines.
-- Access application information from one place.
+**Development Note:** Automated PDF and DOCX text extraction is currently under development.
 
-### 💼 2. Internship Application Management
-- Add and manage internship applications.
-- Maintain company names, job roles, application dates, and deadlines.
-- Organize applications based on their current status.
-- Keep internship-related information structured and accessible.
 
-### 📄 3. Smart Job Description Input
-- Upload job descriptions in PDF, DOCX, and TXT formats.
-- Enter job descriptions manually through the text input option.
-- Extract supported information from text content.
-- Reduce repetitive manual entry.
+## Application Screenshots
 
-*Note: Automatic PDF and DOCX text extraction is currently under development.*
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <b>Login & Authentication</b><br>
+      <img src="Screenshots/login.png" width="80%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Dashboard</b><br>
+      <img src="Screenshots/dashboard.png" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <b>Application Management</b><br>
+      <img src="Screenshots/application-management.png" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Job Description Input</b><br>
+      <img src="Screenshots/job-description.png" width="100%">
+    </td>
+    <td align="center" width="50%">
+      <b>Application Tracking</b><br>
+      <img src="Screenshots/application-tracking.png" width="100%">
+    </td>
+  </tr>
+</table>
 
-### ☁️ 4. Cloud-Based Document Storage
-- Upload documents directly to Amazon S3.
-- Use pre-signed URLs for secure, temporary upload access.
-- Separate document storage from application data storage.
+```mermaid
+flowchart TD
+    A[Student] --> B[React and TypeScript Frontend]
+    C[AWS Amplify] -. Hosts .-> B
+    B --> D[Amazon API Gateway]
+    B -. Authentication .-> E[Amazon Cognito]
+    D --> F[AWS Lambda]
+    F --> G[Amazon DynamoDB]
+    F --> H[Amazon S3]
+    F --> I[Amazon CloudWatch]
+    B -. Presigned Upload .-> H
+    J[AWS IAM] -. Permissions .-> F
+```
 
-### 🔐 5. Authentication & Access Management
-- Amazon Cognito integration for identity and authentication.
-- AWS IAM roles and policies for service-level permissions.
+## Technology Stack
 
-### 📈 6. Cloud Monitoring
-- Amazon CloudWatch integration for backend logs and monitoring.
-- Monitor Lambda execution activity and troubleshoot errors.
-
-## 🏗️ Technology Stack
-
-| Category | Technologies |
+| Layer | Technology |
 |---|---|
 | Frontend | React, TypeScript |
 | Styling | Tailwind CSS |
@@ -65,102 +97,63 @@ With document-based information extraction and AWS cloud integration, PathPilot 
 | Backend | Python, AWS Lambda |
 | API Management | Amazon API Gateway |
 | Database | Amazon DynamoDB |
-| File Storage | Amazon S3 |
+| Document Storage | Amazon S3 |
 | Frontend Hosting | AWS Amplify |
 | Authentication | Amazon Cognito |
 | Access Management | AWS IAM |
 | Monitoring | Amazon CloudWatch |
 | Version Control | Git, GitHub |
 
-## ☁️ AWS Architecture
+## AWS Service Responsibilities
 
-PathPilot uses a serverless cloud architecture to connect the frontend with backend services and managed storage.
-
-### Architecture Flow
-
-```text
-                 STUDENT
-                    |
-                    v
-             PATHPILOT WEBSITE
-                    |
-               AWS AMPLIFY
-                    |
-                    v
-             API GATEWAY
-                    |
-                    v
-              AWS LAMBDA
-               /       \
-              /         \
-             v           v
-       DYNAMODB          S3
-    Application Data   Documents
-
-       COGNITO
-    Authentication
-
-         IAM
-   Access Permissions
-
-      CLOUDWATCH
-    Logs & Monitoring
-```
-
-### AWS Service Responsibilities
-
-| AWS Service | Purpose |
+| AWS Service | Role in PathPilot |
 |---|---|
-| AWS Amplify | Hosting and deployment of the frontend |
-| Amazon API Gateway | Managing API endpoints and frontend-backend communication |
-| AWS Lambda | Executing serverless backend operations |
-| Amazon DynamoDB | Storing structured internship application records |
-| Amazon S3 | Storing uploaded job description documents |
+| AWS Amplify | Frontend hosting and deployment |
+| Amazon API Gateway | API endpoints and frontend-backend communication |
+| AWS Lambda | Execution of serverless backend operations |
+| Amazon DynamoDB | Storage of structured internship application records |
+| Amazon S3 | Storage of uploaded job description documents |
 | Amazon Cognito | User identity and authentication |
-| AWS IAM | Managing roles and permissions between AWS services |
-| Amazon CloudWatch | Monitoring backend execution and collecting logs |
+| AWS IAM | Management of roles and service-level permissions |
+| Amazon CloudWatch | Backend logging, monitoring and troubleshooting |
 
-## ⚙️ How PathPilot Works
+## Application Workflow
 
 1. The student accesses the PathPilot web application.
-2. The student adds an internship application manually or provides a job description.
+2. Internship details are entered manually or provided through a job description.
 3. Supported text content is processed to identify relevant application information.
 4. The frontend communicates with backend services through Amazon API Gateway.
-5. AWS Lambda handles the required backend operations.
+5. AWS Lambda executes the required backend operations.
 6. Application records are stored in Amazon DynamoDB.
 7. Uploaded documents are stored in Amazon S3 using pre-signed URLs.
-8. CloudWatch collects backend logs to support monitoring and troubleshooting.
+8. CloudWatch collects backend logs for monitoring and troubleshooting.
 
-## 💻 Local Installation & Setup
+## Getting Started
 
 ### Prerequisites
 
 - Node.js and npm
-- Python (for local backend development, if required)
 - Git
-- An AWS account for cloud integration
+- Python, if required for backend development
+- AWS account with the necessary cloud services configured
 
-### 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the project directory
+### 1. Clone the Repository
 
 ```bash
-cd Pathpilot-PBL
+git clone https://github.com/bajpaijanvi18-afk/PathPilot.git
+
+cd PathPilot
 ```
 
-### 3. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure environment variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the frontend project directory.
 
 ```env
 VITE_API_BASE_URL=YOUR_API_GATEWAY_URL
@@ -168,61 +161,84 @@ VITE_API_BASE_URL=YOUR_API_GATEWAY_URL
 
 Replace the placeholder with your configured API Gateway base URL.
 
-### 5. Start the development server
+Configure the required AWS services, authentication settings and permissions before using cloud-dependent functionality.
+
+### 4. Run the Application Locally
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local URL displayed in the terminal.
 
-### 6. Build for production
+### 5. Build for Production
 
 ```bash
 npm run build
 ```
 
-## 🔒 Security Considerations
+## Cloud Deployment
+
+The frontend is designed for hosting through AWS Amplify, while backend operations are handled through AWS Lambda and Amazon API Gateway.
+
+The application requires the relevant AWS services, environment variables, database configuration and access permissions to be configured correctly.
+
+## Security Considerations
 
 - Pre-signed S3 URLs provide temporary access for document uploads.
-- AWS IAM policies follow a permission-based access approach.
-- Cognito can be used to manage user authentication.
-- Environment-specific configuration is maintained separately from application source code.
+- AWS IAM manages permissions between cloud services.
+- Amazon Cognito supports user identity management.
+- Environment-specific configurations are maintained separately from application source code.
+- AWS credentials, secret keys and private environment files must never be committed to version control.
 
-**Important:** Never commit AWS credentials, secret keys, or private environment files to GitHub. API authentication and user-level data authorization should be enforced before production deployment.
+API authentication, user-level authorization and data isolation require further validation before production use.
 
-## 🚧 Future Enhancements
+## Current Limitations
 
-- Complete automated PDF and DOCX text extraction.
+- Automated PDF and DOCX text extraction is not yet complete.
+- Cloud-dependent functionality requires correctly configured AWS services.
+- User-level authorization and data isolation require further development.
+- Advanced recommendation and automated notification features are not currently implemented.
+
+## Future Enhancements
+
+- Automated PDF and DOCX text extraction.
 - AI-powered job description analysis.
 - Internship skill matching and opportunity recommendations.
-- Automated deadline reminders and notifications.
+- Automated application deadline reminders.
 - Enhanced application analytics and progress insights.
-- Stronger user-level authorization and data isolation.
 - Resume management and interview preparation tools.
+- Improved authentication and user-level data security.
 
-## 🎯 Project Objective
+## Learning Outcomes
 
-PathPilot aims to bridge the gap between internship opportunities and effective application management by combining an intuitive web interface with cloud computing and automation.
+PathPilot provides practical experience in:
 
-The goal is simple: **less time managing applications, more time preparing for opportunities.**
+- Full-stack web application development.
+- AWS serverless architecture and cloud infrastructure.
+- API-based frontend and backend communication.
+- Cloud database and document storage integration.
+- Identity management and service-level permissions.
+- Cloud monitoring, debugging and application deployment.
+
+## Project Background
+
+PathPilot was developed as an academic project exploring cloud computing, full-stack development, serverless infrastructure and workflow automation.
+
+The project aims to bridge the gap between internship opportunities and effective application management through a centralized, cloud-enabled platform.
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/janvi-bajpai-6abb73290/) |
+[Portfolio](https://bajpaijanvi18-afk.github.io/Janvi_Bajpai-portfolio/) |
+[GitHub](https://github.com/bajpaijanvi18-afk)
 
 ---
 
-## 👩‍💻 Project
+<div align="center">
 
-**PathPilot — Internship Tracking & Career Management Platform**
+**Less time managing applications. More time preparing for opportunities.**
 
-Developed as part of an academic project, exploring full-stack development, serverless computing, cloud infrastructure, and automation.
+Your career journey deserves a clear path.
 
-**Built with React, TypeScript, Python & AWS.**
-
----
-
-<p align="center">
-
-⭐ If you find this project interesting, consider giving the repository a star!
-
-**Your career journey deserves a clear path.**
-
-</p>
+</div>
