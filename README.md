@@ -42,33 +42,34 @@ The application combines an intuitive web interface with AWS serverless services
 **Development Note:** Automated PDF and DOCX text extraction is currently under development.
 
 
+
 ## Application Screenshots
 
 <table>
   <tr>
     <td colspan="2" align="center">
       <b>Login & Authentication</b><br>
-      <img src="Screenshots/login.png" width="80%">
+      <img src="login.png" width="80%">
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <b>Dashboard</b><br>
-      <img src="Screenshots/dashboard.png" width="100%">
+      <img src="dashboard.png" width="100%">
     </td>
     <td align="center" width="50%">
       <b>Application Management</b><br>
-      <img src="Screenshots/application-management.png" width="100%">
+      <img src="application-management.png" width="100%">
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <b>Job Description Input</b><br>
-      <img src="Screenshots/job-description.png" width="100%">
+      <img src="job-description.png" width="100%">
     </td>
     <td align="center" width="50%">
       <b>Application Tracking</b><br>
-      <img src="Screenshots/application-tracking.png" width="100%">
+      <img src="application-tracking.png" width="100%">
     </td>
   </tr>
 </table>
