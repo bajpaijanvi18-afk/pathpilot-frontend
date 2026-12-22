@@ -49,7 +49,7 @@ The application combines an intuitive web interface with AWS serverless services
   <tr>
     <td colspan="2" align="center">
       <b>Login & Authentication</b><br>
-      <img src="login.png" width="80%">
+      <img src="Login.png" width="80%">
     </td>
   </tr>
   <tr>
@@ -65,7 +65,7 @@ The application combines an intuitive web interface with AWS serverless services
   <tr>
     <td align="center" width="50%">
       <b>Job Description Input</b><br>
-      <img src="job-description.png" width="100%">
+      <img src="Job description.png" width="100%">
     </td>
     <td align="center" width="50%">
       <b>Application Tracking</b><br>
